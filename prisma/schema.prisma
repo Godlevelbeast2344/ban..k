@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+  RESTRICTED
+}
+
+enum AccountTier {
+  STANDARD
+  PRIVATE
+  ELITE
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  username      String?   @unique
+  email         String    @unique
+  password      String
+  role          Role      @default(USER)
+  status        AccountStatus @default(ACTIVE)
+  tier          AccountTier   @default(STANDARD)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  notifications Notification[]
+  messages      Message[]
+  auditLogs     AuditLog[]
+}
+
+model Account {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  accountNumber String    @unique
+  iban          String    @unique
+  balance       Decimal   @default(0) @db.Decimal(20, 2)
+  availableBalance Decimal @default(0) @db.Decimal(20, 2)
+  pendingBalance   Decimal @default(0) @db.Decimal(20, 2)
+  currency      String    @default("USD")
+
+  ledgerEntries LedgerEntry[]
+  withdrawals   Withdrawal[]
+  cards         Card[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+enum EntryType {
+  CREDIT
+  DEBIT
+  ADJUSTMENT
+  FEE
+  INTEREST
+}
+
+model LedgerEntry {
+  id            String    @id @default(cuid())
+  accountId     String
+  account       Account   @relation(fields: [accountId], references: [id])
+  type          EntryType
+  amount        Decimal   @db.Decimal(20, 2)
+  description   String
+  reference     String?   // e.g. Withdrawal ID, External Ref
+  metadata      Json?
+  createdAt     DateTime  @default(now())
+}
+
+enum WithdrawalStatus {
+  REQUESTED
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+model Withdrawal {
+  id            String    @id @default(cuid())
+  accountId     String
+  account       Account   @relation(fields: [accountId], references: [id])
+  amount        Decimal   @db.Decimal(20, 2)
+  status        WithdrawalStatus @default(REQUESTED)
+  bankName      String
+  accountName   String
+  accountNumber String
+  routingNumber String?
+  swiftCode     String?
+  notes         String?
+  adminNotes    String?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+enum CardType {
+  DEBIT
+  CREDIT
+}
+
+model Card {
+  id            String    @id @default(cuid())
+  accountId     String
+  account       Account   @relation(fields: [accountId], references: [id])
+  cardNumber    String    @unique
+  cardHolder    String
+  expiryMonth   Int
+  expiryYear    Int
+  cvv           String    // Encrypted or hashed
+  type          CardType  @default(DEBIT)
+  isActive      Boolean   @default(true)
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Message {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  content       String
+  isAdmin       Boolean   @default(false)
+  read          Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+}
+
+model Notification {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  title         String
+  message       String
+  read          Boolean   @default(false)
+  type          String    @default("INFO") // INFO, SUCCESS, WARNING, DANGER
+  createdAt     DateTime  @default(now())
+}
+
+model AuditLog {
+  id            String    @id @default(cuid())
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id])
+  action        String
+  details       String
+  ipAddress     String?
+  userAgent     String?
+  createdAt     DateTime  @default(now())
+}

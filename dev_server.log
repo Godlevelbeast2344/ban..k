@@ -1,0 +1,91 @@
+
+> tmp-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.2 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+
+✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+✓ Ready in 1153ms
+○ Compiling /auth/signin ...
+ GET /auth/signin 200 in 6.6s (compile: 6.2s, render: 466ms)
+ GET /auth/signup 200 in 1042ms (compile: 960ms, render: 82ms)
+ GET /api/auth/session 200 in 45ms (compile: 32ms, render: 12ms)
+ GET /auth/signin 200 in 78ms (compile: 5ms, render: 73ms)
+ GET /api/auth/session 200 in 42ms (compile: 31ms, render: 11ms)
+ GET /api/auth/providers 200 in 48ms (compile: 36ms, render: 13ms)
+ GET /api/auth/csrf 200 in 12ms (compile: 3ms, render: 10ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+ POST /api/auth/callback/credentials 200 in 692ms (compile: 4ms, render: 688ms)
+ GET /api/auth/session 200 in 16ms (compile: 3ms, render: 13ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+ GET /dashboard 200 in 1864ms (compile: 1535ms, render: 329ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+ GET /dashboard 200 in 516ms (compile: 5ms, render: 512ms)
+ GET /auth/signin 200 in 73ms (compile: 6ms, render: 68ms)
+ GET /api/auth/session 200 in 50ms (compile: 38ms, render: 11ms)
+ GET /api/auth/providers 200 in 38ms (compile: 28ms, render: 10ms)
+ GET /api/auth/csrf 200 in 11ms (compile: 3ms, render: 8ms)
+prisma:query SELECT 1
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+ POST /api/auth/callback/credentials 200 in 270ms (compile: 3ms, render: 268ms)
+ GET /api/auth/session 200 in 13ms (compile: 3ms, render: 10ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+prisma:query SELECT 1
+prisma:query SELECT "public"."LedgerEntry"."id", "public"."LedgerEntry"."accountId", "public"."LedgerEntry"."type"::text, "public"."LedgerEntry"."amount", "public"."LedgerEntry"."description", "public"."LedgerEntry"."reference", "public"."LedgerEntry"."metadata", "public"."LedgerEntry"."createdAt" FROM "public"."LedgerEntry" WHERE "public"."LedgerEntry"."accountId" IN ($1) ORDER BY "public"."LedgerEntry"."createdAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Card"."id", "public"."Card"."accountId", "public"."Card"."cardNumber", "public"."Card"."cardHolder", "public"."Card"."expiryMonth", "public"."Card"."expiryYear", "public"."Card"."cvv", "public"."Card"."type"::text, "public"."Card"."isActive", "public"."Card"."createdAt", "public"."Card"."updatedAt" FROM "public"."Card" WHERE "public"."Card"."accountId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."LedgerEntry"."id", "public"."LedgerEntry"."accountId", "public"."LedgerEntry"."type"::text, "public"."LedgerEntry"."amount", "public"."LedgerEntry"."description", "public"."LedgerEntry"."reference", "public"."LedgerEntry"."metadata", "public"."LedgerEntry"."createdAt" FROM "public"."LedgerEntry" WHERE "public"."LedgerEntry"."accountId" IN ($1) ORDER BY "public"."LedgerEntry"."createdAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Card"."id", "public"."Card"."accountId", "public"."Card"."cardNumber", "public"."Card"."cardHolder", "public"."Card"."expiryMonth", "public"."Card"."expiryYear", "public"."Card"."cvv", "public"."Card"."type"::text, "public"."Card"."isActive", "public"."Card"."createdAt", "public"."Card"."updatedAt" FROM "public"."Card" WHERE "public"."Card"."accountId" IN ($1) OFFSET $2
+ GET /dashboard 200 in 536ms (compile: 4ms, render: 532ms)
+ GET /dashboard 200 in 475ms (compile: 10ms, render: 465ms)
+ GET /dashboard/admin 200 in 1026ms (compile: 933ms, render: 93ms)
+ GET /api/auth/session 200 in 43ms (compile: 30ms, render: 13ms)
+prisma:query SELECT SUM("balance") AS "_sum$balance" FROM (SELECT "public"."Account"."balance" FROM "public"."Account" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE "public"."User"."role" = CAST($1::text AS "public"."Role") ORDER BY "public"."User"."createdAt" DESC OFFSET $2
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Withdrawal"."id", "public"."Withdrawal"."accountId", "public"."Withdrawal"."amount", "public"."Withdrawal"."status"::text, "public"."Withdrawal"."bankName", "public"."Withdrawal"."accountName", "public"."Withdrawal"."accountNumber", "public"."Withdrawal"."routingNumber", "public"."Withdrawal"."swiftCode", "public"."Withdrawal"."notes", "public"."Withdrawal"."adminNotes", "public"."Withdrawal"."createdAt", "public"."Withdrawal"."updatedAt" FROM "public"."Withdrawal" WHERE "public"."Withdrawal"."status" = CAST($1::text AS "public"."WithdrawalStatus") ORDER BY "public"."Withdrawal"."createdAt" ASC OFFSET $2
+ GET /auth/signin 200 in 79ms (compile: 4ms, render: 75ms)
+ GET /api/auth/session 200 in 57ms (compile: 44ms, render: 13ms)
+ GET /api/auth/providers 200 in 51ms (compile: 40ms, render: 11ms)
+ GET /api/auth/csrf 200 in 10ms (compile: 2ms, render: 7ms)
+prisma:query SELECT 1
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+ POST /api/auth/callback/credentials 200 in 272ms (compile: 2ms, render: 269ms)
+ GET /api/auth/session 200 in 12ms (compile: 2ms, render: 10ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT 1
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE ("public"."User"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."LedgerEntry"."id", "public"."LedgerEntry"."accountId", "public"."LedgerEntry"."type"::text, "public"."LedgerEntry"."amount", "public"."LedgerEntry"."description", "public"."LedgerEntry"."reference", "public"."LedgerEntry"."metadata", "public"."LedgerEntry"."createdAt" FROM "public"."LedgerEntry" WHERE "public"."LedgerEntry"."accountId" IN ($1) ORDER BY "public"."LedgerEntry"."createdAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."LedgerEntry"."id", "public"."LedgerEntry"."accountId", "public"."LedgerEntry"."type"::text, "public"."LedgerEntry"."amount", "public"."LedgerEntry"."description", "public"."LedgerEntry"."reference", "public"."LedgerEntry"."metadata", "public"."LedgerEntry"."createdAt" FROM "public"."LedgerEntry" WHERE "public"."LedgerEntry"."accountId" IN ($1) ORDER BY "public"."LedgerEntry"."createdAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."Card"."id", "public"."Card"."accountId", "public"."Card"."cardNumber", "public"."Card"."cardHolder", "public"."Card"."expiryMonth", "public"."Card"."expiryYear", "public"."Card"."cvv", "public"."Card"."type"::text, "public"."Card"."isActive", "public"."Card"."createdAt", "public"."Card"."updatedAt" FROM "public"."Card" WHERE "public"."Card"."accountId" IN ($1) OFFSET $2
+ GET /dashboard 200 in 268ms (compile: 5ms, render: 263ms)
+prisma:query SELECT "public"."Card"."id", "public"."Card"."accountId", "public"."Card"."cardNumber", "public"."Card"."cardHolder", "public"."Card"."expiryMonth", "public"."Card"."expiryYear", "public"."Card"."cvv", "public"."Card"."type"::text, "public"."Card"."isActive", "public"."Card"."createdAt", "public"."Card"."updatedAt" FROM "public"."Card" WHERE "public"."Card"."accountId" IN ($1) OFFSET $2
+ GET /dashboard 200 in 386ms (compile: 4ms, render: 382ms)
+ GET /dashboard/admin 200 in 54ms (compile: 4ms, render: 50ms)
+ GET /api/auth/session 200 in 47ms (compile: 34ms, render: 13ms)
+prisma:query SELECT 1
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE "public"."User"."role" = CAST($1::text AS "public"."Role") ORDER BY "public"."User"."createdAt" DESC OFFSET $2
+prisma:query SELECT "public"."Withdrawal"."id", "public"."Withdrawal"."accountId", "public"."Withdrawal"."amount", "public"."Withdrawal"."status"::text, "public"."Withdrawal"."bankName", "public"."Withdrawal"."accountName", "public"."Withdrawal"."accountNumber", "public"."Withdrawal"."routingNumber", "public"."Withdrawal"."swiftCode", "public"."Withdrawal"."notes", "public"."Withdrawal"."adminNotes", "public"."Withdrawal"."createdAt", "public"."Withdrawal"."updatedAt" FROM "public"."Withdrawal" WHERE "public"."Withdrawal"."status" = CAST($1::text AS "public"."WithdrawalStatus") ORDER BY "public"."Withdrawal"."createdAt" ASC OFFSET $2
+prisma:query SELECT SUM("balance") AS "_sum$balance" FROM (SELECT "public"."Account"."balance" FROM "public"."Account" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+ GET /api/admin/overview 200 in 143ms (compile: 3ms, render: 139ms)
+prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role"::text, "public"."User"."status"::text, "public"."User"."tier"::text, "public"."User"."createdAt", "public"."User"."updatedAt" FROM "public"."User" WHERE "public"."User"."role" = CAST($1::text AS "public"."Role") ORDER BY "public"."User"."createdAt" DESC OFFSET $2
+prisma:query SELECT "public"."Withdrawal"."id", "public"."Withdrawal"."accountId", "public"."Withdrawal"."amount", "public"."Withdrawal"."status"::text, "public"."Withdrawal"."bankName", "public"."Withdrawal"."accountName", "public"."Withdrawal"."accountNumber", "public"."Withdrawal"."routingNumber", "public"."Withdrawal"."swiftCode", "public"."Withdrawal"."notes", "public"."Withdrawal"."adminNotes", "public"."Withdrawal"."createdAt", "public"."Withdrawal"."updatedAt" FROM "public"."Withdrawal" WHERE "public"."Withdrawal"."status" = CAST($1::text AS "public"."WithdrawalStatus") ORDER BY "public"."Withdrawal"."createdAt" ASC OFFSET $2
+prisma:query SELECT SUM("balance") AS "_sum$balance" FROM (SELECT "public"."Account"."balance" FROM "public"."Account" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."Account"."id", "public"."Account"."userId", "public"."Account"."accountNumber", "public"."Account"."iban", "public"."Account"."balance", "public"."Account"."availableBalance", "public"."Account"."pendingBalance", "public"."Account"."currency", "public"."Account"."createdAt", "public"."Account"."updatedAt" FROM "public"."Account" WHERE "public"."Account"."userId" IN ($1) OFFSET $2
+ GET /api/admin/overview 200 in 93ms (compile: 2ms, render: 90ms)
+[?25h
